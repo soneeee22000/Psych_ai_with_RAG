@@ -1,0 +1,22 @@
+
+Starter Corpus — Digital Twins, Mental Health & Genetics (curated notes)
+
+— Digital Twins for Health & Mental Health —
+• Mental health digital twins (MHDT) are proposed for personalized assessment and intervention simulation.
+• Emphasis on transparent modeling, validated scales, and governance (ethics/IRB).
+
+— Genetics & Mental Health (high-level) —
+• Psychiatric traits are polygenic with small effect sizes; environment strongly moderates outcomes.
+• Use summary statistics or polygenic risk frameworks responsibly; avoid deterministic claims.
+
+— Assessments & Measures —
+• PHQ‑9 (depression), GAD‑7 (anxiety), PSS (stress) are commonly used and validated.
+• Experience sampling (ESM) captures temporal dynamics helpful for twin calibration.
+
+— Counseling Records (de‑identified) —
+• Structure: timestamp, modality, therapist notes, client transcript, measures, interventions.
+• Strict consent and privacy controls are critical (GDPR, HIPAA/IRB).
+
+— Datasets (access-controlled unless noted) —
+• PGC summary stats; UK Biobank; ABCD; HCP; DAIC‑WOZ (accessible); BANDA/HCP‑A (applications).
+• Always review license, consent scope, and governance before use.

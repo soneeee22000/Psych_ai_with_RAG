@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "record_type": "counseling_session",
+  "patient_id": "hash_or_pseudonym",
+  "consent": {
+    "data_use": [
+      "research"
+    ],
+    "expires": "YYYY-MM-DD",
+    "revocable": true
+  },
+  "session": {
+    "timestamp": "ISO-8601",
+    "modality": "in_person|video|chat",
+    "therapist_notes": "free_text_deidentified",
+    "client_transcript": "free_text_deidentified",
+    "measures": {
+      "PHQ9": null,
+      "GAD7": null
+    },
+    "interventions": [
+      "CBT-BA"
+    ],
+    "risk_flags": [
+      "none"
+    ]
+  },
+  "privacy": {
+    "pii_removed": true,
+    "dp_noise_added": false
+  }
+}

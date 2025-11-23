@@ -32,138 +32,121 @@ Given a real-world psychological scenario (e.g., “You just lost your job”), 
 Two modes are available:
 
 - Mock Mode (Offline) — lightweight, rule-based simulation
-- LLM Mode (API) — enhanced realism using GPT models (optional)
+
+# 🧠 Silicon Sampling — Psychological Digital Twin (Demo)
+
+## 🌍 Purpose
+
+This repository contains a minimal prototype of a "psychological digital twin" — a small, explainable simulation that generates persona-based responses grounded in trait priors (Big Five), upbringing, and contextual prompts. It's intended for research, education, and responsible experimentation.
+
+The canonical demo to run is `psych_twin_rag_app.py` at the repository root. Alternate demo variants and experimental scripts are in the `demos/` folder.
 
 ---
 
-## ⚙️ Installation & Usage
+## Quick Highlights
 
-Requirements
+- **Main demo:** `psych_twin_rag_app.py` (Streamlit app — recommended)
+- **Demos folder:** `demos/` contains older or alternative demo scripts (`psych_twin_demo.py`, `rag_twin.py`, etc.)
+- **RAG support:** Retrieval-augmented generation from `./corpus/` is supported; archived RAG README is in `demos/README_RAG.md`.
 
-Install dependencies into a Python virtual environment. The app uses `streamlit` and optionally `openai` for API mode.
+---
 
-Create a virtual environment and install packages (Windows PowerShell):
+## Getting Started (Windows — PowerShell)
+
+1. Create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\Activate.ps1
+```
+
+2. Install dependencies:
+
+```powershell
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Activate the venv (PowerShell):
+3. Run the main demo (Streamlit):
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-# If ExecutionPolicy blocks the script, run once in this shell:
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+streamlit run psych_twin_rag_app.py
 ```
 
-Run the app (after activating or using the venv python):
+If you prefer to run one of the alternate demos:
 
 ```powershell
-streamlit run psych_twin_demo.py
-# or without activating:
-.\.venv\Scripts\python -m streamlit run psych_twin_demo.py
+streamlit run demos\psych_twin_demo.py
+# or
+python demos\rag_twin.py
 ```
 
-Optional — enable OpenAI API mode
+### Optional: OpenAI API Mode
 
-- macOS / Linux:
-
-```bash
-export OPENAI_API_KEY="sk-..."
-```
-
-- Windows (PowerShell):
+- Set your key in PowerShell (current session):
 
 ```powershell
-setx OPENAI_API_KEY "sk-..."
-# Then restart your PowerShell session or use $env:OPENAI_API_KEY for the current session:
 $env:OPENAI_API_KEY = "sk-..."
 ```
 
-Then, in the app sidebar, tick "Use OpenAI API" and supply the desired model.
+- Or persist with `setx` and restart shell:
+
+```powershell
+setx OPENAI_API_KEY "sk-..."
+```
+
+Then enable "Use OpenAI API" in the app sidebar.
 
 ---
 
-## Controls & UI
+## RAG (Retrieval-Augmented Generation)
 
-When the app is running you can:
+Place `.txt` or `.pdf` documents in `./corpus/` (a `starter_notes.txt` is included). The RAG variant (`rag_twin.py` and RAG-enabled Streamlit flows) can use OpenAI embeddings or a TF‑IDF fallback.
 
-- Adjust the Big Five sliders (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism)
-- Enter upbringing bullets and current context
-- Type a scenario or question
-- Click **Get response**
-
-The interface displays:
-
-- Persona summary
-- Simulated response & grounding explanation
-- Session memory of previous interactions
+See `demos/README_RAG.md` for the original RAG notes and guidance.
 
 ---
 
-## 🧠 Example Output
+## Structure
 
-**Scenario:** "You just lost your job. How do you respond?"
-
-**Response:**
-
-> "As a reflective person, I feel worried but try to stay grounded. I'll map my finances, reach out to contacts, and plan for two weeks."
-
-**Explanation:**
-
-> Upbringing influences: Teacher parent emphasized planning and education | Coping style: structured checklist, self-reflection, considers others.
+- `psych_twin_rag_app.py`: Main Streamlit app (recommended entry point)
+- `corpus/`: Documents used by the RAG pipeline
+- `counseling_schema.json`: Example de-identified counseling record schema
+- `demos/`: Alternate demo scripts and archived READMEs
 
 ---
 
-## 🌱 Alignment with UN Sustainable Development Goals (SDGs)
+## Deploying to GitHub + Streamlit Cloud
 
-| SDG | Goal | How the Project Contributes |
-|---|---|---|
-| SDG 3: Good Health and Well-Being | Ensure healthy lives and promote well-being for all at all ages | The psychological digital twin provides a safe simulation environment for exploring stress, coping, and intervention outcomes, contributing to preventive mental-health innovation and personalized well-being analytics. |
-| SDG 4: Quality Education | Ensure inclusive and equitable quality education | The model serves as an interactive learning tool for psychology and AI students to visualize how nature and nurture interplay in mental processes—encouraging AI-literate mental-health education. |
-| SDG 9: Industry, Innovation and Infrastructure | Build resilient infrastructure, promote inclusive and sustainable industrialization, and foster innovation | Demonstrates a responsible AI framework integrating explainability, ethics, and human-centric modeling—key to sustainable digital infrastructure for mental-health research. |
-| SDG 16: Peace, Justice and Strong Institutions | Promote inclusive societies and build effective, accountable institutions | Encourages transparent, interpretable mental-health simulations that can inform ethical AI policy, reduce bias, and improve trust in computational social science systems. |
-| SDG 17: Partnerships for the Goals | Strengthen global partnerships for sustainable development | The framework invites cross-disciplinary collaboration among AI researchers, clinicians, and policy experts toward ethical, data-driven mental-health innovation. |
+1. Initialize git (if not already):
 
----
+```powershell
+git init
+git add .
+git commit -m "Initial cleanup: merged READMEs and demos README"
+```
 
-## 🧬 Future Directions
+2. Create a GitHub repo (on the web) and add remote, then push:
 
-- Integrate mood dynamics and PHQ-9/GAD-7 assessment modules
-- Build population-scale synthetic mental-health datasets for safe experimentation
-- Explore ethical AI governance frameworks for digital-twin psychology
-- Partner with institutions for clinical validation and educational deployment
+```powershell
+git remote add origin https://github.com/<your-username>/<repo-name>.git
+git branch -M main
+git push -u origin main
+```
 
----
+3. On Streamlit Cloud, create a new app and point it at your GitHub repository. Set the start command to:
 
-## ⚖️ Ethics & Disclaimer
+```
+streamlit run psych_twin_rag_app.py
+```
 
-- This system does not create consciousness or replicate real individuals.
-- All simulations are synthetic and intended solely for research, education, and responsible AI prototyping.
-- Use of any personal or sensitive data must comply with GDPR and local IRB/ethics review standards.
-- Before any clinical or operational use, seek appropriate ethics approvals and domain expert validation.
+And set the Python package requirements from `requirements.txt`.
 
 ---
 
-## 👤 Author
+## Ethics & Usage
 
-Pyae Sone Kyaw — Paris, France
-
-Dual M.Sc. in Data Science & Artificial Intelligence
-Focus: Computational Social Science, AI Governance, and Digital-Human Modeling
+- This project is a research/demo artifact — not clinical software.
+- Use only de-identified data for any counseling examples; follow IRB and GDPR/HIPAA rules when working with real human data.
 
 ---
-
-## License
-
-Please include a license of your choice (MIT, Apache-2.0, etc.) or add institutional terms if needed.
-
----
-
-If you'd like, I can:
-- add a short `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`,
-- pin package versions in `requirements.txt`, or
-- run the app now and capture a screenshot of the UI for the README.
